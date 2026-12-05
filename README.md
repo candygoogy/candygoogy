@@ -6,7 +6,8 @@
 
 <p align="center">
   Building <a href="https://fettle.page"><b>Fettle</b></a>, a free, open-source check-up for Windows PCs, in plain words.<br>
-  Also <a href="https://github.com/candygoogy/featherplay"><b>featherplay</b></a>, an unofficial native Windows player for YouTube Music.
+  Also <a href="https://github.com/candygoogy/facet"><b>Facet</b></a>, a fast, open-source replacement for Windows 11's Snipping Tool,<br>
+  and <a href="https://github.com/candygoogy/featherplay"><b>featherplay</b></a>, an unofficial native Windows player for YouTube Music.
 </p>
 
 <p align="center">
