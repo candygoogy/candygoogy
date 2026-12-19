@@ -1,4 +1,4 @@
-<h2 align="center">Hi, I’m candygoogy</h2>
+<h1 align="center">Hi, I’m candygoogy</h1>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=rust,py,ts,windows,linux,cloudflare&amp;perline=6" width="220" alt="Rust, Python, TypeScript, Windows, Linux, Cloudflare">
