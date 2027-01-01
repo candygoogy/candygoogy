@@ -9,6 +9,7 @@ const { fetchStats } = await import(new URL("./fetchers/stats.js", core));
 const { fetchTopLanguages } = await import(new URL("./fetchers/top-languages.js", core));
 const username = "candygoogy";
 const out = process.argv[2] ?? "dist";
+const pace = 1.5; // How many times slower than the renderer the game plays.
 const themes = {
   light: {
     canvas: "#ffffff", bg: "#f8f5ef", ink: "#232223", accent: "#8c4933", track: "#e3dbd4", muted: "#625b5a",
@@ -153,7 +154,7 @@ function board(svg, c, mobile) {
   const width = mobile ? 594 : 1166, height = mobile ? 414 : 194;
   // WebKit freezes animateTransform inside a cloned board. Share the artwork,
   // but place the animation tracks directly in each viewport.
-  const body = svg.slice(grid, -6).replace(/#[\da-f]{6}\b/g, hex => c.grid[themes.light.grid.indexOf(hex)] ?? hex);
+  const body = svg.slice(grid, -6).replace(/ dur="(\d+)ms"/g, (_, ms) => ` dur="${ms*pace}ms"`).replace(/#[\da-f]{6}\b/g, hex => c.grid[themes.light.grid.indexOf(hex)] ?? hex);
   const defs = /<defs>.*?<\/defs>/gs;
   const game = body.replace(defs, "");
   function strip(start, y) {
