@@ -1,0 +1,51 @@
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["cards/**", ".github/workflows/cards.yml"]
+
+permissions:
+  contents: write
+
+concurrency: profile-cards
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the game renderer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: abozanona/pacman-contribution-graph
+          ref: bc7765a57df09cd9ad4fafa082319d91fbc6bd68
+          path: cards/game
+          sparse-checkout: /dist/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: cards
+      - run: node make.mjs dist
+        working-directory: cards
+        env:
+          PAT_1: ${{ github.token }}
+      # One commit that is replaced every day, on its own branch, so main's history stays clean.
+      - name: Publish to the output branch
+        working-directory: cards/dist
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b output
+          git add .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update the profile cards'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" output
